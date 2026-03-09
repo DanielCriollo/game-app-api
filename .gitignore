@@ -1,0 +1,26 @@
+# --- Laravel Core ---
+/vendor
+.env
+.env.backup
+.env.production
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/storage/*.key
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+
+# --- Frontend & Tools ---
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/auth.json
+
+# --- IDEs & OS ---
+.DS_Store
+Thumbs.db
+/.idea
+/.vscode
+/.zed
