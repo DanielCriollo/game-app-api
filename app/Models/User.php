@@ -20,7 +20,9 @@ class User extends Authenticatable implements JWTSubject
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
+        'avatar',
         'password',
         'birth_date',
         'gender',
@@ -45,7 +47,7 @@ class User extends Authenticatable implements JWTSubject
      *
      * @var array
      */
-    protected $appends = ['age'];
+    protected $appends = ['age', 'avatar_url'];
 
     /**
      * Get the attributes that should be cast.
@@ -67,6 +69,14 @@ class User extends Authenticatable implements JWTSubject
     public function getAgeAttribute()
     {
         return $this->birth_date ? $this->birth_date->age : null;
+    }
+
+    /**
+     * Get the user's avatar URL.
+     */
+    public function getAvatarUrlAttribute()
+    {
+        return $this->avatar ? asset('storage/' . $this->avatar) : null;
     }
 
     /**

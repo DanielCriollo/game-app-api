@@ -12,6 +12,7 @@ Route::prefix('auth')->group(function () {
 
     Route::post('register', [AuthController::class, 'register']);
     Route::post('login', [AuthController::class, 'login']);
+    Route::post('check-username', [AuthController::class, 'checkUsername']);
     Route::post('forgot-password', [AuthController::class, 'forgotPassword']);
     Route::post('reset-password', [AuthController::class, 'resetPassword']);
 
@@ -21,6 +22,10 @@ Route::prefix('auth')->group(function () {
         Route::patch('me', [AuthController::class, 'updateProfile']);
         Route::post('logout', [AuthController::class, 'logout']);
         Route::post('refresh', [AuthController::class, 'refresh']);
+
+        // Rutas de Juego y Seguimiento
+        Route::post('game/sessions', [\App\Http\Controllers\Api\GameController::class, 'storeSession']);
+        Route::get('game/progress', [\App\Http\Controllers\Api\GameController::class, 'getProgress']);
 
     });
 
